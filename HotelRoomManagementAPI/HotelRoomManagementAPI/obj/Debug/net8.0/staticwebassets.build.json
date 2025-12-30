@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "0I57l/r5e6IutRwqg9/5XDLzaMSbnkPI98O3YePsDIU=",
+  "Source": "HotelRoomManagementAPI",
+  "BasePath": "_content/HotelRoomManagementAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

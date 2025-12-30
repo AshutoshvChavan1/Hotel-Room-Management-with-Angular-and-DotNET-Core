@@ -1,0 +1,136 @@
+
+<div class="dashboard-header">
+  <h2 class="section-title">Live Occupancy Dashboard</h2>
+
+  <div class="dashboard-actions">
+    <button class="action-btn add-room" (click)="addRoom()">
+      <i class="fa-solid fa-plus"></i> Add Room
+    </button>
+
+    <button class="action-btn modify-status" (click)="openModifyStatus()">
+      <i class="fa-solid fa-pen"></i> Modify Room Status
+    </button>
+  </div>
+</div>
+
+
+<div class="dashboard-cards">
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-hotel icon total"></i>
+      <h3>Total Rooms</h3>
+    </div>
+    <p>{{ dashboardData?.totalRooms }}</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-bed icon occupied"></i>
+      <h3>Occupied Rooms</h3>
+    </div>
+    <p>{{ dashboardData?.occupiedRooms }}</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-door-open icon available"></i>
+      <h3>Available Rooms</h3>
+    </div>
+    <p>{{ dashboardData?.availableRooms }}</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <i class="fa-solid fa-dollar-sign icon revenue"></i>
+      <h3>Revenue Today</h3>
+    </div>
+    <p>{{ dashboardData?.revenueToday | currency:'USD' }}</p>
+  </div>
+</div>
+
+
+<section class="occupancy-section">
+  <div class="section-header">
+    <h2 class="section-title">Room Status Overview</h2>
+
+    <div class="room-filters">
+      <button class="filter-btn" [class.active]="activeFilter === 'all'" (click)="filterRooms('all')">All</button>
+      <button class="filter-btn" [class.active]="activeFilter === 'available'"
+        (click)="filterRooms('available')">Available</button>
+      <button class="filter-btn" [class.active]="activeFilter === 'occupied'"
+        (click)="filterRooms('occupied')">Occupied</button>
+      <button class="filter-btn" [class.active]="activeFilter === 'maintenance'"
+        (click)="filterRooms('maintenance')">Maintenance</button>
+      <button class="filter-btn" [class.active]="activeFilter === 'cleaning'"
+        (click)="filterRooms('cleaning')">Cleaning</button>
+    </div>
+  </div>
+
+  <div class="room-grid">
+    <div class="room-card" *ngFor="let room of filteredRooms" [ngClass]="getStatusClass(room.status)">
+      <h4>Room {{ room.roomNumber }}</h4>
+      <p>{{ room.roomType }}</p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="legend-item available">Available</span>
+    <span class="legend-item occupied">Occupied</span>
+    <span class="legend-item maintenance">Maintenance</span>
+    <span class="legend-item cleaning">Cleaning</span>
+  </div>
+</section>
+
+
+<div class="modal" [class.show]="showAddRoomModal">
+  <div class="modal-content">
+    <h3>Add New Room</h3>
+
+    <label>Room Number</label>
+    <input type="text" [(ngModel)]="newRoom.roomNumber" placeholder="Enter room number">
+
+    <label>Room Type</label>
+    <input type="text" [(ngModel)]="newRoom.roomType" placeholder="Enter room type">
+
+    <label>Price</label>
+    <input type="number" [(ngModel)]="newRoom.price" placeholder="Enter price">
+
+    <label>Status</label>
+    <select [(ngModel)]="newRoom.status">
+      <option [value]="1">Available</option>
+      <option [value]="2">Occupied</option>
+      <option [value]="3">Maintenance</option>
+      <option [value]="4">Cleaning</option>
+    </select>
+
+    <div class="modal-actions">
+      <button type="submit" (click)="submitAddRoom()">Add Room</button>
+      <button type="button" (click)="closeAddRoomModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal" [class.show]="showModifyStatusModal">
+  <div class="modal-content">
+    <h3>Modify Room Status</h3>
+
+    <label>Select Room</label>
+    <select [(ngModel)]="selectedRoomId">
+      <option *ngFor="let room of filteredRooms" [value]="room.roomId">
+        Room {{ room.roomNumber }} - {{ room.roomType }}
+      </option>
+    </select>
+    <label>Select Status</label>
+    <select [(ngModel)]="selectedRoomStatus">
+      <option [ngValue]="1">Available</option>
+      <option [ngValue]="2">Occupied</option>
+      <option [ngValue]="3">Maintenance</option>
+      <option [ngValue]="4">Cleaning</option>
+    </select>
+    <div class="modal-actions">
+      <button type="submit" (click)="submitModifyStatus()">Update Status</button>
+      <button type="button" (click)="closeModifyStatusModal()">Cancel</button>
+    </div>
+  </div>
+</div>
